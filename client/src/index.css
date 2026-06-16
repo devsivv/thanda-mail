@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #070b14;
+    color: #cbd5e1;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  input, textarea, select {
+    background-color: #111827;
+    color: #ffffff;
+    border: 1px solid #1f2937;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #ff7a1a;
+  }
+
+  /* Override autofill style for dark theme */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus, 
+  input:-webkit-autofill:active {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: #ffffff !important;
+    transition: background-color 500000s ease-in-out 0s;
+    box-shadow: 0 0 0px 1000px #111827 inset !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white rounded-xl min-h-[48px] py-2.5 px-5 font-semibold flex items-center justify-center gap-2 hover:bg-primary-hover transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-white rounded-xl min-h-[48px] py-2.5 px-5 border border-border font-medium flex items-center justify-center gap-2 hover:bg-secondary-hover transition-colors;
+  }
+  .page-title {
+    @apply text-page-title font-extrabold text-white mb-8 tracking-tight;
+  }
+  .card-container {
+    @apply bg-card border border-border rounded-2xl p-6 md:p-8;
+  }
+  .card-title {
+    @apply text-xl md:text-[22px] font-bold text-white mb-4 tracking-tight;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    hyphens: none;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff7a1a;
+}
