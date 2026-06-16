@@ -39,7 +39,6 @@
 - [Common Errors](#common-errors)
 - [Security Notes](#security-notes)
 - [Contributing](#contributing)
-- [License](#license)
 - [Author](#author)
 
 ---
