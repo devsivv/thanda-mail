@@ -305,6 +305,7 @@ Pull requests are welcome. For major changes, please open an issue first to disc
   <a href="https://github.com/devsivv">
     <img src="https://img.shields.io/badge/GitHub-devsivv-181717?style=for-the-badge&logo=github" />
   </a>
+  
   <a href="mailto:shivamdubey9040@gmail.com">
     <img src="https://img.shields.io/badge/Email-Contact-orange?style=for-the-badge&logo=gmail" />
   </a>
