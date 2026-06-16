@@ -1,0 +1,51 @@
+# NODE MODULES
+node_modules/
+**/node_modules/
+
+# BUILD FILES
+dist/
+build/
+coverage/
+.next/
+.vite/
+
+# ENV FILES
+.env
+.env.*
+server/.env
+client/.env
+!.env.example
+
+# LOG FILES
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS FILES
+.DS_Store
+Thumbs.db
+
+# IDE FILES
+.vscode/
+.idea/
+
+# TEMP FILES
+tmp/
+temp/
+*.tmp
+
+# UPLOADS
+server/uploads/*
+!server/uploads/.gitkeep
+
+# SCREENSHOTS
+screenshots/
+playwright-report/
+test-results/
+
+# CACHE
+.cache/
+.parcel-cache/
+.eslintcache

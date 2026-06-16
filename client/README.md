@@ -1,16 +1,63 @@
-# React + Vite
+# Thanda Mail — Frontend Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the React frontend for the Thanda Mail application. It provides the user interface for managing templates, configuring SMTP profiles, and executing cold email campaigns with live real-time tracking.
 
-Currently, two official plugins are available:
+## Technology Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** React 19
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS (v4)
+- **Routing:** React Router DOM
+- **Icons:** Lucide React
+- **HTTP Client:** Axios
+- **CSV Parsing:** PapaParse
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js (v18 or higher recommended)
+- The Thanda Mail [Express backend](../server/) must be running locally to handle API requests.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation
+
+1. Install the dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+The application will be available at `http://localhost:5173`.
+
+## Architecture Overview
+
+The frontend is structured to be lightweight, modular, and performant:
+
+- `src/pages/`: Contains the main route views (`Overview`, `CampaignBuilder`, `History`, `Settings`, `Results`, `Guide`).
+- `src/components/`: Contains reusable UI components like the `Sidebar`.
+- `src/lib/`: Contains utility configurations, such as the global `api.js` Axios instance.
+
+### Communication with the Backend
+
+By default, the React app expects the Express backend to be running on `http://localhost:5000`. 
+All standard API calls (fetching templates, saving profiles) are orchestrated through the `api.js` Axios instance. 
+
+For live campaign updates (live logging and progress tracking), the frontend uses native **Server-Sent Events (SSE)** connecting to the backend's stream endpoints.
+
+## Building for Production
+
+To build the application for production:
+
+```bash
+npm run build
+```
+
+This will generate optimized static assets in the `dist` directory. You can preview the production build locally using:
+
+```bash
+npm run preview
+```

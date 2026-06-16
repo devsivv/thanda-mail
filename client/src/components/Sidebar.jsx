@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, MailPlus, LayoutTemplate, BarChart3, History, Settings } from 'lucide-react';
+import { LayoutDashboard, MailPlus, LayoutTemplate, BarChart3, History, Settings, BookOpen } from 'lucide-react';
 
 const Sidebar = () => {
   const navItems = [
@@ -10,6 +10,7 @@ const Sidebar = () => {
     { name: 'Results', path: '/results', icon: BarChart3 },
     { name: 'History', path: '/history', icon: History },
     { name: 'Settings', path: '/settings', icon: Settings },
+    { name: 'Guide', path: '/guide', icon: BookOpen },
   ];
 
   return (

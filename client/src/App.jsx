@@ -7,6 +7,7 @@ import Templates from './pages/Templates';
 import Results from './pages/Results';
 import History from './pages/History';
 import Settings from './pages/Settings';
+import Guide from './pages/Guide';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
             <Route path="/results" element={<Results />} />
             <Route path="/history" element={<History />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/guide" element={<Guide />} />
           </Routes>
         </main>
       </div>

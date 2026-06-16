@@ -41,6 +41,17 @@ router.post('/', async (req, res) => {
   }
 
   try {
+    // Check for duplicate name (case-insensitive)
+    const { data: existing } = await supabase
+      .from('templates')
+      .select('id')
+      .ilike('name', name)
+      .limit(1);
+
+    if (existing && existing.length > 0) {
+      return res.status(400).json({ success: false, message: 'Template already exists' });
+    }
+
     const { data, error } = await supabase
       .from('templates')
       .insert([{ name, subject, body }])

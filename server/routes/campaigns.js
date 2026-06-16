@@ -112,7 +112,7 @@ async function sendTest(req, res) {
         from: senderEmail,
         to: to_email,
         subject: subject,
-        html: body || '',
+        html: body ? body.replace(/\n/g, '<br>') : '',
         attachments,
       });
 
@@ -249,7 +249,7 @@ async function sendCampaign(req, res) {
           from: senderEmail,
           to: contact.email,
           subject: personalizedSubject,
-          html: personalizedBody,
+          html: personalizedBody ? personalizedBody.replace(/\n/g, '<br>') : '',
           attachments,
         });
 

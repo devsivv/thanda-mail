@@ -90,6 +90,31 @@ async function saveSMTP(req, res) {
       encryptedPassword = smtp_password;
     }
 
+    const { data: existing } = await supabase
+      .from('smtp_profiles')
+      .select('id')
+      .eq('sender_email', sender_email.trim())
+      .eq('smtp_host', smtp_host.trim())
+      .eq('smtp_username', smtp_username.trim())
+      .limit(1);
+
+    if (existing && existing.length > 0) {
+      // Update existing profile
+      const { data, error } = await supabase
+        .from('smtp_profiles')
+        .update({
+          smtp_password: encryptedPassword,
+          profile_name: profile_name ? profile_name.trim() : null,
+          smtp_port: Number(smtp_port),
+        })
+        .eq('id', existing[0].id)
+        .select('id, profile_name, sender_email, smtp_host, smtp_port, smtp_username, created_at');
+
+      if (error) throw error;
+      return res.json({ success: true, message: 'Profile updated successfully.', data: data[0] });
+    }
+
+    // Insert new profile
     const { data, error } = await supabase
       .from('smtp_profiles')
       .insert([{

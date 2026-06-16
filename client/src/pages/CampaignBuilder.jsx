@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Upload, Play, StopCircle, RefreshCw, Send, CheckCircle, XCircle, Paperclip, X } from 'lucide-react';
+import { Upload, Play, StopCircle, RefreshCw, Send, CheckCircle, XCircle, Paperclip, X, Save } from 'lucide-react';
 import api, { API_BASE_URL } from '../lib/api';
 
 const CampaignBuilder = () => {
@@ -20,6 +20,10 @@ const CampaignBuilder = () => {
   const [stats, setStats] = useState({ sent: 0, failed: 0, remaining: 0 });
   const [error, setError] = useState(null);
   const [csvUploading, setCsvUploading] = useState(false);
+
+  const [showTemplateModal, setShowTemplateModal] = useState(false);
+  const [templateName, setTemplateName] = useState('');
+  const [templateSaving, setTemplateSaving] = useState(false);
 
   const fileInputRef = useRef(null);
   const attachmentInputRef = useRef(null);
@@ -209,6 +213,25 @@ const CampaignBuilder = () => {
     }
   };
 
+  const handleSaveTemplate = async () => {
+    if (!templateName.trim() || !subject.trim() || !body.trim()) return;
+    setTemplateSaving(true);
+    try {
+      const { data } = await api.post('/templates', { name: templateName, subject, body });
+      if (data.success) {
+        alert('Template saved successfully!');
+        setShowTemplateModal(false);
+        setTemplateName('');
+      } else {
+        alert(data.message || 'Failed to save template');
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || err.message);
+    } finally {
+      setTemplateSaving(false);
+    }
+  };
+
   return (
     <div className="p-12 max-w-[1400px] mx-auto">
       <h1 className="page-title">Campaign Builder</h1>
@@ -309,7 +332,12 @@ const CampaignBuilder = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-secondaryText mb-2">Email Body <span className="text-red-500">*</span></label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-semibold text-secondaryText">Email Body <span className="text-red-500">*</span></label>
+                <button type="button" onClick={() => setShowTemplateModal(true)} className="flex items-center gap-1.5 text-xs text-primary font-semibold hover:text-white transition-colors" disabled={sending}>
+                  <Save size={14} /> [ Save Template ]
+                </button>
+              </div>
               <textarea
                 className="w-full h-64 bg-background border border-border rounded-xl px-4 py-4 text-body-text focus:outline-none focus:border-primary transition-colors resize-none text-sm leading-relaxed"
                 placeholder={"Hi {{name}},\n\nSaw what you're building at {{company}}.\n\nWould love to connect.\n\nRegards,\nShivam Dubey"}
@@ -437,6 +465,38 @@ const CampaignBuilder = () => {
           </div>
         </div>
       </div>
+
+      {/* Save Template Modal */}
+      {showTemplateModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="card-container w-full max-w-md flex flex-col">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-border">
+              <h2 className="card-title mb-0">Save Template</h2>
+              <button onClick={() => setShowTemplateModal(false)} className="text-secondaryText hover:text-white transition-colors">
+                <X size={24} />
+              </button>
+            </div>
+            <div className="space-y-4 mb-6">
+              <div>
+                <label className="block text-sm font-semibold text-secondaryText mb-2">Template Name <span className="text-red-500">*</span></label>
+                <input 
+                  type="text" 
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors text-sm"
+                  placeholder="e.g. Q3 Follow Up"
+                  value={templateName}
+                  onChange={e => setTemplateName(e.target.value)}
+                />
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <button className="btn-secondary flex-1" onClick={() => setShowTemplateModal(false)}>Cancel</button>
+              <button className="btn-primary flex-1" onClick={handleSaveTemplate} disabled={templateSaving || !templateName.trim()}>
+                {templateSaving ? 'Saving...' : 'Save'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
